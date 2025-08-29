@@ -1,0 +1,61 @@
+body {
+  margin:0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(180deg,#0a0a0f,#1a1a2e);
+  color:white;
+  text-align:center;
+  overflow-x:hidden;
+}
+.hidden{display:none;}
+#splash-screen{
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  background:#0a0a0f;z-index:9999;
+}
+#splash-screen .logo{width:120px;animation:pop 1.5s infinite;}
+.loader{margin-top:20px;width:40px;height:40px;border:5px solid #ff0080;border-top:5px solid transparent;border-radius:50%;animation:spin 1s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+@keyframes pop{0%,100%{transform:scale(1);}50%{transform:scale(1.1);}}
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+  gap:20px;
+  padding:20px;
+}
+.card-option{
+  border-radius:20px;
+  padding:30px 10px;
+  color:white;
+  font-weight:bold;
+  box-shadow:0 4px 15px rgba(0,0,0,0.5);
+  cursor:pointer;
+  transition:transform .3s, box-shadow .3s;
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+}
+.card-option span{
+  font-size:3em;
+  animation:bounce 2s infinite;
+}
+.card-option h3{
+  margin-top:10px;
+  font-size:1.1em;
+  text-shadow:0 0 5px rgba(0,0,0,0.8);
+}
+.card-option:hover{
+  transform:scale(1.07) rotate(-1deg);
+  box-shadow:0 6px 20px rgba(255,255,255,0.4);
+}
+
+@keyframes bounce{
+  0%,100%{transform:translateY(0);}
+  50%{transform:translateY(-5px);}
+}
+
+/* Couleurs distinctes */
+.card-action{background:linear-gradient(135deg,#ff416c,#ff4b2b);} /* rose/rouge */
+.card-rps{background:linear-gradient(135deg,#00c6ff,#0072ff);} /* bleu */
+.card-bottle{background:linear-gradient(135deg,#f7971e,#ffd200);} /* orange */
+.card-purple{background:linear-gradient(135deg,#7b4397,#dc2430);} /* violet/rouge */
+.card-quipourrait{background:linear-gradient(135deg,#ffb75e,#ed8f03);} /* jaune/orange */
+.card-quiz{background:linear-gradient(135deg,#283c86,#45a247);} /* bleu/vert */
